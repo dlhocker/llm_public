@@ -11,14 +11,13 @@ SO, I'm building a little proof-of-principle app that will automatically classif
 ### the data: multimodal video + metadata from iPhone videos
 The main goal will be to classify the apparatus being trained on in each video, as it is the coarsest-grained information about the type of training in the video. I kept the data to 5 unique apparatus: 1. Lyra (L) or aerial hoop, 2. Rope (R) or cord Lisse, 3. Silks (S), Trapeze (T), and straps (K). Below are some examples gifs of a few of the training videos
 <p align="center">
-<img src="aerial_app/data/silks_sample.gif" alt="Silks" width="31%" />
-<img src="aerial_app/data/silks_sample.gif" alt="Second image" width="31%" />
-<img src="aerial_app/data/silks_sample.gif" alt="Second image" width="31%" />
+<img src="./aerial_app/data/silks_sample.gif" alt="Silks" width="24%" />
+<img src="./aerial_app/data/hoop_sample.gif " alt="Lyra" width="24%" />
+<img src="./aerial_app/data/rope_sample.gif" alt="Rope" width="24%" />
+<img src="./aerial_app/data/silks_distractor_sample.gif" alt="Rope" width="24%" />
+  
 </p>
 
-| Demo 1 | Demo 2 |
-| :---: | :---: |
-| ![First GIF](./aerial_app/data/silks_sample.gif") | ![Second GIF](aerial_app/data/silks_sample.gif") |
 
 What's interesting about this classification problem is all of the overlap between the apparatus and in the videos themselves: Rope moves look a lot like silks moves because they are both vertical, fabric-based apparatus. The main difference is that silks has two pieces of fabric, but many moves will often them together as one big bundle. Lyra seems distinct becuase its shape (being a literal steel hoop), but it also has a fabric element above it that is performed on as well. Trapeze honestly looks a lot like Lyra. And then the training environments can matter as well. I tend to train specific apparatus at different gyms, but there are exceptions where I do multiple in one place. There's also variety in what is happening in the background (sometimes people are training silks while I am training rope). There is also sometimes distractor text from the video being a social media post. While seemingly a simple classification problem, it's a complex dataset.
 
