@@ -15,7 +15,6 @@ The main goal will be to classify the apparatus being trained on in each video, 
 <img src="./aerial_app/data/hoop_sample.gif " alt="Lyra" width="24%" />
 <img src="./aerial_app/data/rope_sample.gif" alt="Rope" width="24%" />
 <img src="./aerial_app/data/silks_distractor_sample.gif" alt="Rope" width="24%" />
-  
 </p>
 
 
@@ -27,8 +26,82 @@ The details of the training are in the demo code, but the short version is that 
 ### Evaluation
 Before training, I did a rough evaluation by spot checking some videos, just to see what the base performance was like. I checked it without any system prompting about one explicit category, as well as with the full prompt. Out-of-the box, the LLM was in the ballpark, but missed the correct category. Sometimes it's unprompted response was actually quite close, even though its label was wrong (it saw silks when unprompted to give a label, but classified as "trapeze"), but other times it saw something else entirely (a "hammock" or "sling" in the Lyra video is wrong, and is actually an additional apparatus now shown in these videos)
 
-After training, labels looked pretty good, even though the responses without a system prompt to label were still not quite right
+The overall performance all datasets was bad:
+```
+Untrained performance:
+
+training set accuracy
+0.2054794520547945
+validation set accuracy
+0.2857142857142857
+out-of-distribution test data accuracy
+0.391304347826087
+```
+
+<p align="center">
+<img src="./aerial_app/data/silks_wrong.gif" alt="Silks" width="24%" />
+
+```The apparatus being trained on in the video is a **still** or a **swing** (specifically, a type of **aerial apparatus** or **gymnastic apparatus**).\n\nThe movements shown involve a person hanging from a thick red fabric (the still) while performing acrobatic or gymnastic maneuvers, such as a flip or a swing.```
+
+```Predicted category:T```
 
 
+<p align="center">
+<img src="./aerial_app/data/hoop_wrong.gif" alt="Lyra" width="24%" />
+</p>
 
-Performance on the validation set was also decent, only missing 5 samples. When I looked at those labels and images, some of it makes a bit of sense why they were missed, while others do not. 
+```The apparatus being trained on in the video is a **hammock** (or a swing).```
+
+```Predicted category:T```
+
+
+After training, labels looked pretty good: even though the responses without a system prompt to label were still not quite right
+
+```
+Post training performance:
+
+training set accuracy
+0.958904109589041
+validation set accuracy
+0.8214285714285714
+out-of-distribution test data accuracy
+0.5652173913043478
+```
+
+For the silks video:
+<p align="center">
+<img src="./aerial_app/data/silks_wrong.gif" alt="Silks" width="24%" />
+  
+```The apparatus being trained on in the video is a **hammock** (or a similar type of fabric/rope swing).```
+
+```Predicted category:S```
+
+For the Lyra video:
+
+<p align="center">
+<img src="./aerial_app/data/hoop_wrong.gif" alt="Lyra" width="24%" />
+</p>
+
+```The apparatus being trained on in the video is a **hammock** or a **swing**.```
+
+```Predicted category:L```
+
+
+Confusion matrices on the validation showed that it wasn't pathologically missing a particular type (though it did hallucinate a new label for some reason). It only missing 5 samples. When I looked at those labels and images, some of it makes a bit of sense why they were missed, while others do not. 
+
+<p align="center">
+<img src="./aerial_app/data/confusion_val.png" alt="Lyra" width="50%" />
+</p>
+
+<p align="center">
+<img src="./aerial_app/data/wrongpred_1.png" alt="wrongpred_1" width="50%" />
+
+<img src="./aerial_app/data/wrongpred_2.png" alt="wrongpred_2" width="50%" />
+
+<img src="./aerial_app/data/wrongpred_3.png" alt="wrongpred_3" width="50%" />
+
+<img src="./aerial_app/data/wrongpred_4.png" alt="wrongpred_4" width="50%" />
+
+<img src="./aerial_app/data/wrongpred_5.png" alt="wrongpred_5" width="50%" />
+
+</p>
